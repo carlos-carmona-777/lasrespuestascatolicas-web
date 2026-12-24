@@ -9,7 +9,8 @@
 //   node gen-og.mjs [ruta/al/content_bundle.json]
 //
 // Correr después de cambiar contenido y subir el resultado. Filtra
-// `pruebas: true` y Secciones Master `oculta: true`, igual que la app.
+// `pruebas: true`. Una Sección Master `oculta: true` (Navidad) no tiene página
+// propia, pero sus preguntas sí: se abren y se comparten desde Explorar.
 // Requiere macOS (`sips` para las imágenes).
 
 import { spawnSync } from "node:child_process";
@@ -20,9 +21,8 @@ import { fileURLToPath } from "node:url";
 const SITE = "https://app.lasrespuestascatolicas.com";
 const APP = "Las Respuestas Católicas";
 const DEFAULT_DESC = "Respuestas claras a las preguntas de la fe católica.";
-// Vacío mientras la app no tenga ficha: la página dice «muy pronto» en lugar
-// de mostrar botones de tienda. Al publicar, poner aquí el id numérico.
-const APP_STORE_ID = "";
+const APP_STORE_ID = "6836528091";
+const PLAY_ID = "com.lasrespuestascatolicas.app";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const bundlePath =
@@ -44,7 +44,7 @@ const plain = (s) =>
     .replaceAll("**", "")
     .replace(/(?<![\p{L}\p{N}])_([^_]+)_(?![\p{L}\p{N}])/gu, "$1")
     .trim();
-const recorta = (t, n) => (t.length <= n ? t : t.slice(0, t.lastIndexOf(" ", n)) + "…");
+const recorta = (t, n) => (t.length <= n ? t : t.slice(0, t.lastIndexOf(" ", n)).replace(/[\s,;:.—–-]+$/u, "") + "…");
 
 const pages = new Map();
 const add = (kind, id, title, desc, image) => {
@@ -67,8 +67,8 @@ const walk = (nodes) => {
 };
 walk(bundle.sections);
 for (const sm of bundle.masterSections ?? []) {
-  if (sm.pruebas === true || sm.oculta === true) continue;
-  add("sm", sm.id, sm.name, sm.intro || sm.homeCard?.subtitle, sm.homeCard?.image);
+  if (sm.pruebas === true) continue;
+  if (sm.oculta !== true) add("sm", sm.id, sm.name, sm.intro || sm.homeCard?.subtitle, sm.homeCard?.image);
   walk(sm.sections);
 }
 
@@ -114,14 +114,15 @@ const STYLE = `
     .brief { font-size: 17px; line-height: 1.55; font-style: italic; margin-bottom: 16px; }
     p { font-family: -apple-system, system-ui, sans-serif; font-size: 15px; line-height: 1.6; color: var(--muted); }
     p.brief { font-family: Georgia, "Times New Roman", serif; color: var(--ink); }
-    .cta { display: inline-block; margin-top: 22px; padding: 13px 26px; font-family: -apple-system, system-ui, sans-serif; font-size: 15px; font-weight: 600; color: #fff; background: var(--accent); border-radius: 12px; text-decoration: none; }
-    .soon { margin-top: 22px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }`;
+    .cta-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+    .cta { display: inline-block; padding: 13px 26px; font-family: -apple-system, system-ui, sans-serif; font-size: 15px; font-weight: 600; color: #fff; background: var(--accent); border-radius: 12px; text-decoration: none; }`;
 
-const store = APP_STORE_ID
-  ? `<a class="cta" href="https://apps.apple.com/app/id${APP_STORE_ID}">Descargar en el App&nbsp;Store</a>`
-  : `<p class="soon">Muy pronto en el App Store</p>`;
+const store = `<div class="cta-row">
+      <a class="cta" href="https://apps.apple.com/app/id${APP_STORE_ID}">App&nbsp;Store</a>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=${PLAY_ID}">Google&nbsp;Play</a>
+    </div>`;
 const smartBanner = (url) =>
-  APP_STORE_ID ? `\n  <meta name="apple-itunes-app" content="app-id=${APP_STORE_ID}, app-argument=${url}">` : "";
+  `\n  <meta name="apple-itunes-app" content="app-id=${APP_STORE_ID}, app-argument=${url}">`;
 
 const page = ({ kind, id, title, desc }, hasOwnImage) => {
   const url = `${SITE}/${kind}/${encodeURIComponent(id)}`;

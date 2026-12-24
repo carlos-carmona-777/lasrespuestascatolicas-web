@@ -9,9 +9,11 @@ Hermano de `lamisaexplicada-web` (mismo contrato: `/art/{id}`, `/grupo/{id}`,
 - `node gen-og.mjs` regenera `art/`, `grupo/`, `sm/`, `index.html` y `404.html`
   desde `../LaMisaExplicada/LasRespuestasCatolicas/Resources/content_bundle.json`.
   Correrlo y subir al cambiar contenido.
-- Al tener ficha en el App Store: poner el id en `APP_STORE_ID` de `gen-og.mjs`
-  (hoy las páginas dicen «Muy pronto en el App Store»).
-- Falta `.well-known/assetlinks.json` (Android), cuando exista la app Android.
+- Las ligas a las tiendas salen de `APP_STORE_ID` y `PLAY_ID` en `gen-og.mjs`.
+- `.well-known/assetlinks.json` (Android App Links) lleva las SHA-256 de la app:
+  firma de Play actual (clásica y poscuántica), firma de Play anterior y clave
+  de subida (para probar un release instalado a mano). Están en Play Console ›
+  Protegido con Play › Firma de apps.
 
 ## Para ponerlo a andar (una sola vez)
 

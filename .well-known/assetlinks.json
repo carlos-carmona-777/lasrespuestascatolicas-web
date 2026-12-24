@@ -1,0 +1,17 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.lasrespuestascatolicas.app",
+      "sha256_cert_fingerprints": [
+        "DC:F1:17:19:A4:6D:D0:0B:89:9F:59:40:F9:52:2A:34:92:39:3D:93:77:C8:E5:BA:E8:7A:09:11:59:54:1F:0D",
+        "0C:4E:01:D2:F4:80:E8:7F:C8:CA:40:A6:EF:B2:F5:D8:94:72:F8:F6:8B:2A:38:E8:24:55:F2:CF:CA:35:93:44",
+        "69:DF:38:A6:4A:25:08:6C:AF:30:3D:7F:1D:70:4D:70:F5:56:F0:AA:26:F1:D6:03:B2:D6:58:28:B9:B9:F6:EF",
+        "21:2F:CA:D0:2E:ED:37:4C:1D:E3:8D:65:A6:1D:F5:FF:A1:0C:B2:C1:65:2A:96:07:49:D0:65:7B:3C:EE:A3:65"
+      ]
+    }
+  }
+]
