@@ -9,6 +9,10 @@ Hermano de `lamisaexplicada-web` (mismo contrato: `/art/{id}`, `/grupo/{id}`,
 - `node gen-og.mjs` regenera `art/`, `grupo/`, `sm/`, `index.html` y `404.html`
   desde `../LaMisaExplicada/LasRespuestasCatolicas/Resources/content_bundle.json`.
   Correrlo y subir al cambiar contenido.
+- `og.jpg` va a 1200x630 (o menos si la pintura es chica) y pesa menos de 300 KB.
+  El recorte se ajusta por pintura en `CORTE` (`gen-og.mjs`): al agregar preguntas,
+  ver que no corte caras. La `?v=` de `og:image` cambia con la imagen, para que
+  las apps de mensajes no usen la guardada.
 - Las ligas a las tiendas salen de `APP_STORE_ID` y `PLAY_ID` en `gen-og.mjs`.
 - `.well-known/assetlinks.json` (Android App Links) lleva las SHA-256 de la app:
   firma de Play actual (clásica y poscuántica), firma de Play anterior y clave
